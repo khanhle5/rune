@@ -17,6 +17,7 @@ export default defineConfig(({ command, isSsrBuild }) => ({
   define: {
     "process.env.VERCEL": JSON.stringify(process.env.VERCEL ?? ""),
     "process.env.VERCEL_URL": JSON.stringify(process.env.VERCEL_URL ?? ""),
+    "process.env.VERCEL_PROJECT_PRODUCTION_URL": JSON.stringify(process.env.VERCEL_PROJECT_PRODUCTION_URL ?? ""),
   },
   build: {
     outDir: "dist",

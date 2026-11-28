@@ -8,9 +8,9 @@ const onVercel = !!process.env.VERCEL
 export const BASE_PATH = onVercel ? "" : "/team/rune"
 
 // The build mode (`--mode dev`) picks the environment; every other mode builds production.
-// On Vercel the canonical host is the deployment's own URL.
+// On Vercel the canonical host is the project's production domain, not the per-deployment URL.
 export function hostForMode(mode: string | undefined): string {
-  if (onVercel && process.env.VERCEL_URL) return process.env.VERCEL_URL
+  if (onVercel) return process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL ?? "localhost"
   return mode === "dev" ? "dev.anoma.ly" : "anoma.ly"
 }
 
