@@ -9,7 +9,8 @@ const { values } = parseArgs({ options: { mode: { type: "string", default: "prod
 const origin = `https://${hostForMode(values.mode)}${BASE_PATH}`
 
 const root = resolve(import.meta.dirname, "..")
-const distDir = getWorkerAssetsDir(root)
+// On Vercel the client build writes plain static files to dist/ (no Cloudflare Build Output).
+const distDir = process.env.VERCEL ? join(root, "dist") : getWorkerAssetsDir(root)
 const distRel = relative(root, distDir)
 const ssrDir = join(root, "dist-ssr")
 const templatePath = join(distDir, "index.html")
